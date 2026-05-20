@@ -42,6 +42,10 @@ public class Student extends Person {
 
     @Override
     public void work() {
+        if (getEnergy() < 5) {
+            System.out.println("精力不足，无法工作");
+            return;
+        }
         setEnergy(getEnergy() - 10);
         setHunger(getHunger() + 8);
         setMood(getMood() + 5);

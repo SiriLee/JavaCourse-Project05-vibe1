@@ -31,8 +31,10 @@ public class SimulationEngine {
             } else if (person.getEnergy() <= 20) {
                 if (person.getConsecutiveSleepCount() < 2) {
                     person.sleep();
-                    person.incrementConsecutiveSleepCount();
-                    sleptThisTick = true;
+                    if (person.getEnergy() > 20) {
+                        person.incrementConsecutiveSleepCount();
+                        sleptThisTick = true;
+                    }
                 }
             }
 

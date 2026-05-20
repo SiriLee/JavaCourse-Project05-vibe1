@@ -97,6 +97,10 @@ public abstract class Person {
     }
 
     public void sleep() {
+        if (getConsecutiveSleepCount() >= 2) {
+            System.out.println("太累了，睡不醒了");
+            return;
+        }
         setEnergy(getEnergy() + 40);
         setHunger(getHunger() + 5);
         setMood(getMood() + 2);
