@@ -46,6 +46,7 @@ public class Student extends Person {
             System.out.println("精力不足，无法工作");
             return;
         }
+        System.out.println(getName() + " 正在学习。");
         setEnergy(getEnergy() - 10);
         setHunger(getHunger() + 8);
         setMood(getMood() + 5);

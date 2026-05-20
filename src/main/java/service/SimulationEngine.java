@@ -25,11 +25,13 @@ public class SimulationEngine {
             person.updateState();
 
             if (person.getHunger() >= 80 && !person.getHasEatenThisTick()) {
+                System.out.println(person.getName() + " 饿了，开始吃饭。");
                 person.eat();
                 person.setHasEatenThisTick(true);
                 person.resetConsecutiveSleepCount();
             } else if (person.getEnergy() <= 20) {
                 if (person.getConsecutiveSleepCount() < 2) {
+                    System.out.println(person.getName() + " 太累了，开始睡觉。");
                     person.sleep();
                     if (person.getEnergy() > 20) {
                         person.incrementConsecutiveSleepCount();
@@ -50,26 +52,13 @@ public class SimulationEngine {
 
     public void run(int hours) {
         for (int hour = 1; hour <= hours; hour++) {
+            System.out.println("Hour " + hour + ":");
             tick();
-            System.out.println("第" + hour + "小时状态：");
             for (Person person : people) {
-                System.out.println(getOccupation(person) + " " + person.getName()
-                        + " | energy=" + person.getEnergy()
-                        + " | hunger=" + person.getHunger()
-                        + " | mood=" + person.getMood());
+                System.out.println(person.getName() + "(" + person.getClass().getSimpleName() + ") - energy:"
+                        + person.getEnergy() + " hunger:" + person.getHunger() + " mood:" + person.getMood());
             }
             System.out.println();
         }
-    }
-
-    private String getOccupation(Person person) {
-        String simpleName = person.getClass().getSimpleName();
-        if ("Student".equals(simpleName)) {
-            return "学生";
-        }
-        if ("Teacher".equals(simpleName)) {
-            return "教师";
-        }
-        return simpleName;
     }
 }

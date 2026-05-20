@@ -27,6 +27,7 @@ public class Teacher extends Person {
             System.out.println("精力不足，无法工作");
             return;
         }
+        System.out.println(getName() + " 正在授课。");
         setEnergy(getEnergy() - 15);
         setHunger(getHunger() + 6);
         setMood(getMood() + 3);
