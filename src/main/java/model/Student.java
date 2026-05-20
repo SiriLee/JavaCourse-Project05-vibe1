@@ -1,0 +1,87 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+public class Student {
+
+    private String name;
+    private String studentId;
+    private List<Course> courses;
+
+    public Student() {
+        this.courses = new ArrayList<>();
+    }
+
+    public Student(String name, String studentId) {
+        this.name = name;
+        this.studentId = studentId;
+        this.courses = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(String studentId) {
+        this.studentId = studentId;
+    }
+
+    public List<Course> getCourses() {
+        return Collections.unmodifiableList(courses);
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses == null ? new ArrayList<>() : new ArrayList<>(courses);
+    }
+
+    public boolean addCourse(Course course) {
+        if (course == null || courses.contains(course)) {
+            return false;
+        }
+        if (!course.addStudentInternal(this)) {
+            return false;
+        }
+        courses.add(course);
+        return true;
+    }
+
+    boolean addCourseInternal(Course course) {
+        if (course == null || courses.contains(course)) {
+            return false;
+        }
+        courses.add(course);
+        return true;
+    }
+
+    boolean removeCourseInternal(Course course) {
+        return courses.remove(course);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Student)) {
+            return false;
+        }
+        Student student = (Student) o;
+        return Objects.equals(studentId, student.studentId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(studentId);
+    }
+}
