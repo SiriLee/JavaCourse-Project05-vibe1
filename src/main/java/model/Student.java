@@ -5,28 +5,23 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-public class Student {
+public class Student extends Person {
 
-    private String name;
     private String studentId;
     private List<Course> courses;
 
     public Student() {
-        this.courses = new ArrayList<>();
+        this("", 18, "");
     }
 
     public Student(String name, String studentId) {
-        this.name = name;
+        this(name, 18, studentId);
+    }
+
+    public Student(String name, int age, String studentId) {
+        super(name, age);
         this.studentId = studentId;
         this.courses = new ArrayList<>();
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public String getStudentId() {
@@ -43,6 +38,13 @@ public class Student {
 
     public void setCourses(List<Course> courses) {
         this.courses = courses == null ? new ArrayList<>() : new ArrayList<>(courses);
+    }
+
+    @Override
+    public void work() {
+        setEnergy(getEnergy() - 10);
+        setHunger(getHunger() + 8);
+        setMood(getMood() + 5);
     }
 
     public boolean addCourse(Course course) {
