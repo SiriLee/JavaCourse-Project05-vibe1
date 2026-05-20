@@ -7,6 +7,8 @@ public abstract class Person {
     private int energy;
     private int hunger;
     private int mood;
+    private boolean hasEatenThisTick;
+    private int consecutiveSleepCount;
 
     public Person(String name, int age) {
         this.name = name;
@@ -14,6 +16,8 @@ public abstract class Person {
         this.energy = 80;
         this.hunger = 30;
         this.mood = 70;
+        this.hasEatenThisTick = false;
+        this.consecutiveSleepCount = 0;
     }
 
     public String getName() {
@@ -54,6 +58,34 @@ public abstract class Person {
 
     public void setMood(int mood) {
         this.mood = clamp(mood);
+    }
+
+    public boolean isHasEatenThisTick() {
+        return hasEatenThisTick;
+    }
+
+    public boolean getHasEatenThisTick() {
+        return hasEatenThisTick;
+    }
+
+    public void setHasEatenThisTick(boolean hasEatenThisTick) {
+        this.hasEatenThisTick = hasEatenThisTick;
+    }
+
+    public int getConsecutiveSleepCount() {
+        return consecutiveSleepCount;
+    }
+
+    public void setConsecutiveSleepCount(int consecutiveSleepCount) {
+        this.consecutiveSleepCount = Math.max(0, consecutiveSleepCount);
+    }
+
+    public void incrementConsecutiveSleepCount() {
+        this.consecutiveSleepCount++;
+    }
+
+    public void resetConsecutiveSleepCount() {
+        this.consecutiveSleepCount = 0;
     }
 
     public abstract void work();
