@@ -81,6 +81,16 @@ public class Course {
         return students.remove(student);
     }
 
+    public boolean removeStudent(Student student) {
+        if (student == null) {
+            return false;
+        }
+
+        boolean removedFromCourse = students.remove(student);
+        boolean removedFromStudent = student.removeCourseInternal(this);
+        return removedFromCourse || removedFromStudent;
+    }
+
     public boolean isFull() {
         return students.size() >= maxStudents;
     }

@@ -21,6 +21,24 @@ public class EnrollmentManager {
                 || courseAdded;
     }
 
+    public static boolean drop(Student student, Course course) {
+        if (student == null || course == null) {
+            return false;
+        }
+
+        boolean studentHadCourse = student.getCourses().contains(course);
+        boolean courseHadStudent = course.getStudents().contains(student);
+
+        if (!studentHadCourse && !courseHadStudent) {
+            return false;
+        }
+
+        student.removeCourse(course);
+        course.removeStudent(student);
+
+        return !student.getCourses().contains(course) && !course.getStudents().contains(student);
+    }
+
     public static void printStudentCourses(Student student) {
         if (student == null) {
             System.out.println("学生信息为空");

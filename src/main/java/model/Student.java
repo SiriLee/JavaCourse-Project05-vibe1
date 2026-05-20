@@ -68,6 +68,16 @@ public class Student {
         return courses.remove(course);
     }
 
+    public boolean removeCourse(Course course) {
+        if (course == null) {
+            return false;
+        }
+
+        boolean removedFromStudent = courses.remove(course);
+        boolean removedFromCourse = course.removeStudentInternal(this);
+        return removedFromStudent || removedFromCourse;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
