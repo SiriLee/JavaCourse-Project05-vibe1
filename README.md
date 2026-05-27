@@ -22,12 +22,12 @@ src/
 ### 任务要求
 构建学生与课程的双向关联模型，保证数据一致性，支持选课人数限制，并实现选课管理类。
 ### Vibe-coding记录
-- [chat16.json](chat\chat16.json)
+- [chat16.json](chat/chat16.json)
 ### 源代码
-- [Student.java](src\main\java\model\Student.java)
-- [Course.java](src\main\java\model\Course.java)
-- [EnrollmentManager.java](src\main\java\service\EnrollmentManager.java)
-- [Main01.java](src\test\java\Main01.java)
+- [Student.java](src/main/java/model/Student.java)
+- [Course.java](src/main/java/model/Course.java)
+- [EnrollmentManager.java](src/main/java/service/EnrollmentManager.java)
+- [Main01.java](src/test/java/Main01.java)
 ### 发现的问题与修改
 
 1. **无限递归风险**  
@@ -100,13 +100,13 @@ java -cp out test.java.Main01
 ### 任务要求
 为 Person 体系增加精力、饥饿度、心情等状态，实现时间引擎驱动状态自动演化，并基于阈值触发行为（吃饭、睡觉）。体现多态性（Student / Teacher 行为差异）。
 ### Vibe-coding记录
-- [chat17.json](chat\chat17.json)
+- [chat17.json](chat/chat17.json)
 ### 源代码
-- [Person.java](src\main\java\model\Person.java)
-- [Student.java](src\main\java\model\Student.java)
-- [Teacher.java](src\main\java\model\Teacher.java)
-- [SimulationEngine.java](src\main\java\service\SimulationEngine.java)
-- [Main02.java](src\test\java\Main02.java)
+- [Person.java](src/main/java/model/Person.java)
+- [Student.java](src/main/java/model/Student.java)
+- [Teacher.java](src/main/java/model/Teacher.java)
+- [SimulationEngine.java](src/main/java/service/SimulationEngine.java)
+- [Main02.java](src/test/java/Main02.java)
 
 ### 发现的问题与修改
 
